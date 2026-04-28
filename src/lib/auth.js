@@ -200,20 +200,6 @@ export async function signUp({ email, password, fullName, role, licenseNumber, l
 /**
  * Send a password-reset email.
  */
-export async function signInWithOAuth(provider) {
-  if (!supabase) {
-    return { data: null, error: new Error('Supabase is not configured.') }
-  }
-
-  const { data, error } = await supabase.auth.signInWithOAuth({
-    provider,
-    options: {
-      redirectTo: `${window.location.origin}/pages/auth/login.html`
-    }
-  })
-  return { data, error }
-}
-
 export async function sendPasswordReset(email) {
   if (supabase) {
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
